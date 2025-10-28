@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://toltekdhjouv"]
+
+[ext_resource type="Script" uid="uid://c42lqttnbura" path="res://platform_cracked.gd" id="1_tvqas"]
+[ext_resource type="Texture2D" uid="uid://dcc1sos8bwbs1" path="res://assets/platforms.png" id="2_h7ib2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvqas"]
+atlas = ExtResource("2_h7ib2")
+region = Rect2(472, 0, 236, 148)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5qb87"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvqas")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0fpq"]
+size = Vector2(212.76596, 93)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tvqas"]
+size = Vector2(180.213, 30.1596)
+
+[node name="platform" type="AnimatableBody2D"]
+scale = Vector2(0.235, 0.235)
+sync_to_physics = false
+script = ExtResource("1_tvqas")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-12.766, 0)
+sprite_frames = SubResource("SpriteFrames_5qb87")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3.043641e-06, -1.5)
+shape = SubResource("RectangleShape2D_d0fpq")
+one_way_collision = true
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(4.2553177, 0)
+scale = Vector2(8.78788, 4.54545)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-4.25532, -78.9096)
+shape = SubResource("RectangleShape2D_tvqas")
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

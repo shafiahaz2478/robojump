@@ -1,0 +1,84 @@
+[gd_scene load_steps=11 format=3 uid="uid://b6grtddm22jup"]
+
+[ext_resource type="PackedScene" uid="uid://de0giok2yftir" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://6bxrr6q33nht" path="res://assets/Gemini_Generated_Image_gt5y4hgt5y4hgt5y.png" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://cvj310npyfvue" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://26aiciacuqyy" path="res://platform_static.tscn" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://nfrcdseoodh2" path="res://platform_spike.tscn" id="3_eow3j"]
+[ext_resource type="PackedScene" uid="uid://ch2lcsfsho5gu" path="res://platform_moving.tscn" id="4_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://toltekdhjouv" path="res://platform_cracked.tscn" id="5_vef74"]
+[ext_resource type="PackedScene" uid="uid://d5a7a7qfckbg" path="res://platform_jumper.tscn" id="6_j5wjh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fc0e3"]
+font_size = 66
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc0e3"]
+size = Vector2(755, 20)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_feb5d")
+starting_platform_scene = ExtResource("2_fc0e3")
+spikey_platform_scene = ExtResource("3_eow3j")
+platform_scenes = Array[PackedScene]([ExtResource("2_fc0e3"), ExtResource("3_eow3j"), ExtResource("4_j5wjh"), ExtResource("5_vef74"), ExtResource("6_j5wjh")])
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="bg" type="Sprite2D" parent="ParallaxBackground" groups=["Player"]]
+position = Vector2(423.206, 698.206)
+scale = Vector2(1.37069, 1.40975)
+texture = ExtResource("1_e2o6t")
+
+[node name="WorldContainer" type="Node2D" parent="."]
+position = Vector2(1, 0)
+
+[node name="robo" parent="." node_paths=PackedStringArray("world_container", "debug") instance=ExtResource("1_80nbo")]
+position = Vector2(363.585, 0)
+world_container = NodePath("../WorldContainer")
+debug = NodePath("../UI/DebugPanel")
+
+[node name="Camera2D" type="Camera2D" parent="robo"]
+position = Vector2(-42.049, 252.8)
+scale = Vector2(10.5263, 10.5263)
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_vertical_offset = -0.1
+drag_left_margin = 1.0
+drag_right_margin = 1.0
+drag_bottom_margin = 0.8
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 1.0
+offset_top = 65.0
+offset_right = 720.0
+offset_bottom = 156.0
+text = "Score 0"
+label_settings = SubResource("LabelSettings_fc0e3")
+horizontal_alignment = 1
+
+[node name="HighScoreLable" type="Label" parent="UI/ScoreLabel"]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 96.0
+offset_right = 411.0
+offset_bottom = 122.0
+theme_override_font_sizes/font_size = 18
+text = "High Score: 0"
+
+[node name="DebugPanel" type="Label" parent="UI"]
+offset_right = 755.0
+offset_bottom = 481.0
+theme_override_font_sizes/font_size = 24
+
+[node name="DeathZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone"]
+position = Vector2(367.5, 1370)
+shape = SubResource("RectangleShape2D_fc0e3")
+
+[node name="ScoreAPIRequest" type="HTTPRequest" parent="."]
+
+[connection signal="jumpers" from="robo" to="." method="_on_robo_jumpers"]
+[connection signal="player_climbed" from="robo" to="." method="_on_player_climbed"]
+[connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]

@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwivgt2xeyy6s"]
+
+[ext_resource type="Script" uid="uid://l3oyng4pw6im" path="res://death_menu.gd" id="1_eawuk"]
+[ext_resource type="Texture2D" uid="uid://6bxrr6q33nht" path="res://assets/Gemini_Generated_Image_gt5y4hgt5y4hgt5y.png" id="2_fd3p8"]
+
+[node name="DeathMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eawuk")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="bg" type="Sprite2D" parent="ParallaxBackground"]
+position = Vector2(423.206, 698.206)
+scale = Vector2(1.37069, 1.40975)
+texture = ExtResource("2_fd3p8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -224.645
+offset_top = -20.0
+offset_right = 42.355
+offset_bottom = 46.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(1.96, 1.96)
+pivot_offset = Vector2(37, 8)
+
+[node name="GameOver" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "GameOver!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Your Score: 0"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Play Again"

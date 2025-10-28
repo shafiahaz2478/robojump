@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://nfrcdseoodh2"]
+
+[ext_resource type="Script" uid="uid://hyi6vyb4kf8t" path="res://platform_spike.gd" id="1_c0khm"]
+[ext_resource type="Texture2D" uid="uid://dcc1sos8bwbs1" path="res://assets/platforms.png" id="2_n8aka"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0khm"]
+atlas = ExtResource("2_n8aka")
+region = Rect2(708, 0, 236, 148)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5qb87"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0khm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0fpq"]
+size = Vector2(217.02127, 94.80851)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c0khm"]
+size = Vector2(180.213, 30.1596)
+
+[node name="platform" type="AnimatableBody2D"]
+scale = Vector2(0.235, 0.235)
+sync_to_physics = false
+script = ExtResource("1_c0khm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-17.0213, 0)
+sprite_frames = SubResource("SpriteFrames_5qb87")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2.127656, -0.59574515)
+shape = SubResource("RectangleShape2D_d0fpq")
+one_way_collision = true
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-9.0909, -3.0303)
+scale = Vector2(8.78788, 4.54545)
+rect = Rect2(-10, -10, 22.17168, 20.028378)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-4.25532, -78.9096)
+shape = SubResource("RectangleShape2D_c0khm")
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

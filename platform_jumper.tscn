@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3 uid="uid://d5a7a7qfckbg"]
+
+[ext_resource type="Script" uid="uid://bpa6t0jkekvrt" path="res://platform_jumper.gd" id="1_py0on"]
+[ext_resource type="Texture2D" uid="uid://dxarhph6g0kf5" path="res://assets/jumper.png" id="2_py0on"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqivb"]
+atlas = ExtResource("2_py0on")
+region = Rect2(0, 490, 704, 490)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5qb87"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqivb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0fpq"]
+size = Vector2(143.58481, 60.84102)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c0khm"]
+size = Vector2(153.936, 15.0798)
+
+[node name="platform" type="AnimatableBody2D"]
+scale = Vector2(0.410907, 0.410907)
+sync_to_physics = false
+script = ExtResource("1_py0on")
+launch_velocity = -2200
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-0.873662, 10.8644)
+scale = Vector2(0.233554, 0.233554)
+sprite_frames = SubResource("SpriteFrames_5qb87")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.2168223, 10.951384)
+shape = SubResource("RectangleShape2D_d0fpq")
+one_way_collision = true
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-2.12765, -2.12766)
+scale = Vector2(7.87234, 4.46809)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -42.5532)
+shape = SubResource("RectangleShape2D_c0khm")
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

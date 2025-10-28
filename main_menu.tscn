@@ -1,0 +1,89 @@
+[gd_scene load_steps=5 format=3 uid="uid://hxvnyw0yw2b1"]
+
+[ext_resource type="Script" uid="uid://026e0x7x7ly7" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://6bxrr6q33nht" path="res://assets/Gemini_Generated_Image_gt5y4hgt5y4hgt5y.png" id="2_7vrkn"]
+[ext_resource type="Script" uid="uid://b01v8tmw706y8" path="res://center_container.gd" id="3_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://df13k0073rcip" path="res://assets/Remove background project.png" id="4_jix8l"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="bg" type="Sprite2D" parent="ParallaxBackground"]
+position = Vector2(423.206, 698.206)
+scale = Vector2(1.37069, 1.40975)
+texture = ExtResource("2_7vrkn")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 28.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_fu7sn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -224.645
+offset_top = -20.0
+offset_right = 42.355
+offset_bottom = 46.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(1.96, 1.96)
+pivot_offset = Vector2(37, 8)
+
+[node name="NameEdit" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Enter name"
+alignment = 1
+virtual_keyboard_type = 5
+
+[node name="PlayButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Play"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 283.0
+offset_right = 251.0
+offset_bottom = 354.67633
+scale = Vector2(1.73, 1.73)
+text = "Hold here to go right"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = -299.0
+offset_top = 281.0
+offset_right = -139.0
+offset_bottom = 352.67633
+scale = Vector2(1.73, 1.73)
+text = "Hold here to go left"
+
+[node name="RemoveBackgroundProject" type="Sprite2D" parent="."]
+position = Vector2(32, -33)
+texture = ExtResource("4_jix8l")
+
+[connection signal="gui_input" from="VBoxContainer/NameEdit" to="." method="_on_name_edit_gui_input"]
